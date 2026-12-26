@@ -183,8 +183,9 @@ class IcsBackend:
         if self.ics_path.exists():
             stat = self.ics_path.stat()
             last_synced = datetime.fromtimestamp(stat.st_mtime, tz=self.tz)
-            raw = self._load_raw()
-            cal_name = extract_calendar_name(raw)
+            self._load_raw()
+            if self._cached_cal is not None:
+                cal_name = _clean_text(self._cached_cal.get("X-WR-CALNAME")) or "Google Calendar"
         return CalendarMeta(
             ics_path=self.ics_path,
             calendar_name=cal_name,

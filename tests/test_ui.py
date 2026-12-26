@@ -96,6 +96,14 @@ class TestUiRenderer(unittest.TestCase):
         self.assertIn("Rechercher", text)
         self.assertIn("Maths : gros bloc", text)
 
+    def test_render_narrow_63x32_tiled_dwm_layout(self) -> None:
+        win = FakeWindow(32, 63)
+        render_screen(win, self.state, {})
+        text = win.as_text()
+        self.assertIn("gcal-tui", text)
+        self.assertIn("Décembre 2026", text)
+        self.assertNotIn("Terminal too small", text)
+
     def test_render_too_small_terminal_does_not_crash(self) -> None:
         win = FakeWindow(10, 40)
         render_screen(win, self.state, {})

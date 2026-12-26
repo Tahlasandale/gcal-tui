@@ -12,8 +12,8 @@ from gcal_tui.models import CalendarEvent, ViewMode
 from gcal_tui.service import CalendarService
 from gcal_tui.state import FocusPane, ModalKind, StatusLevel, TuiState
 
-MIN_WIDTH = 64
-MIN_HEIGHT = 16
+MIN_WIDTH = 50
+MIN_HEIGHT = 14
 
 MONTHS_FR = [
     "",
@@ -207,7 +207,8 @@ def _render_calendar_pane(
         cur_y += 2
 
     if cur_y < y + height - 1:
-        sel_label = f"{DAYS_SHORT_FR[state.selected_date.weekday()]} {state.selected_date.strftime('%d %b %Y')}"
+        month_abbr = MONTHS_FR[state.selected_date.month][:4]
+        sel_label = f"{DAYS_SHORT_FR[state.selected_date.weekday()]} {state.selected_date.day:02d} {month_abbr} {state.selected_date.year}"
         _safe_addnstr(win, cur_y, inner_x, sel_label, inner_w, c_accent)
         cur_y += 1
 
@@ -300,6 +301,8 @@ def _render_events_pane(
             time_col = f"{ev.time_label():11s}"
             loc_suffix = f"  @ {ev.location}" if ev.location else ""
             line = f"{prefix}{time_col}  {ev.summary}{loc_suffix}"
+            if len(line) > inner_w and inner_w > 1:
+                line = line[: inner_w - 1] + "…"
             if is_sel and focused:
                 attr = c_selected
                 line = line.ljust(inner_w)
@@ -456,7 +459,7 @@ def render_screen(win: Any, state: TuiState, palette: dict[str, int]) -> None:
     # 2. Main two-pane body
     body_y = 1
     body_h = height - 3
-    left_w = 26
+    left_w = 25
     right_x = left_w
     right_w = width - left_w
 
