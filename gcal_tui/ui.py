@@ -207,7 +207,8 @@ def _render_calendar_pane(
         cur_y += 2
 
     if cur_y < y + height - 1:
-        month_abbr = MONTHS_FR[state.selected_date.month][:4]
+        m_full = MONTHS_FR[state.selected_date.month]
+        month_abbr = m_full if len(m_full) <= 4 else f"{m_full[:3]}."
         sel_label = f"{DAYS_SHORT_FR[state.selected_date.weekday()]} {state.selected_date.day:02d} {month_abbr} {state.selected_date.year}"
         _safe_addnstr(win, cur_y, inner_x, sel_label, inner_w, c_accent)
         cur_y += 1

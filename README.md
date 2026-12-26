@@ -2,6 +2,12 @@
 
 Application TUI & CLI légère en Python (`curses`) pour consulter Google Calendar depuis un flux `.ics` privé (`~/.config/gcal-ics/`).
 
+## Aperçu
+
+| Vue principale (calendrier mensuel + semaine) | Détail d'un événement (`Enter`) | Recherche instantanée (`/`) |
+| :---: | :---: | :---: |
+| ![Vue principale gcal-tui](docs/screenshots/main.png) | ![Modale détail gcal-tui](docs/screenshots/detail.png) | ![Modale recherche gcal-tui](docs/screenshots/search.png) |
+
 ## Fonctionnalités
 
 - **Calendrier mensuel interactif** (panneau gauche) avec repère sur aujourd'hui et les jours occupés (`·`).
